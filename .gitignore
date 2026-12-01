@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+data/chroma/
+data/csv_xlsx_sqldb.db
+data/uploaded_files_sqldb.db
+benchmark_results.csv

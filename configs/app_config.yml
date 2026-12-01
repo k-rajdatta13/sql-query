@@ -1,0 +1,33 @@
+directories:
+  stored_csv_xlsx_directory: data/csv_xlsx                 # CSV/XLSX files turned into a SQL DB by prepare_csv_xlsx_sqlitedb.py
+  sqldb_directory: data/sqldb.db                           # the "stored SQL-DB" (AtliQ sales data)
+  uploaded_files_sqldb_directory: data/uploaded_files_sqldb.db
+  stored_csv_xlsx_sqldb_directory: data/csv_xlsx_sqldb.db
+  persist_directory: data/chroma                           # ChromaDB vector store for RAG
+  vectordb_source_file: data/for_upload/titanic_small.csv  # file embedded by prepare_csv_xlsx_vectordb.py
+
+llm_config:
+  # Which provider to use is set in .env (LLM_PROVIDER=openai or gemini).
+  # gpt-4o-mini is scheduled to shut down in the API on 14 Jan 2027. After that, put a current
+  # model name here (see platform.openai.com/docs/models); if it rejects temperature, remove that line.
+  openai_chat_model: gpt-4o-mini
+  openai_embedding_model: text-embedding-3-small
+  # Gemini option (free tier). Not tested end to end; OpenAI is the tested path.
+  gemini_chat_model: gemini-3.5-flash-lite
+  gemini_embedding_model: models/gemini-embedding-2
+  temperature: 0.0
+  agent_llm_system_role: |
+    Given the following user question, the SQL query that was run, and the SQL result, answer the user question clearly and briefly.
+    If the result is empty, say that no matching data was found.
+
+    Question: {question}
+    SQL Query: {query}
+    SQL Result: {result}
+    Answer:
+  rag_llm_system_role: |
+    You are a helpful assistant. You receive a user's question and rows retrieved from a table by semantic search.
+    Answer only from those rows. If they do not contain the answer, say so.
+
+rag_config:
+  collection_name: titanic_small
+  top_k: 5
